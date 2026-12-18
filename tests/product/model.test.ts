@@ -76,10 +76,11 @@ describe('Product variants and media', () => {
 })
 
 describe('Product page data', () => {
-  it('follows the referring department only when the product belongs to it', () => {
+  it('uses menu order to choose a department for products in multiple collections', () => {
     const ctx = context()
-    expect(productTrail(product, ctx, '/collections/women/shoes?sort=price')).toContainEqual({ label: 'shoes', to: '/collections/women/shoes' })
-    expect(productTrail(product, ctx, '/collections/outlet')).toContainEqual({ label: 'shoes', to: '/collections/men/shoes' })
+    expect(productTrail(product, ctx)[2]?.to).toBe('/collections/men/shoes')
+    ctx.menu.reverse()
+    expect(productTrail(product, ctx)[2]?.to).toBe('/collections/women/shoes')
   })
 
   it('keeps the selected price, availability and language when recommendations fail', async () => {

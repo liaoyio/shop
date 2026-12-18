@@ -3,7 +3,7 @@ import { AnalyticsEvent, type ProductPayload } from '@shopify/hydrogen'
 import { Link, useNavigate, useRouter, useRouterState } from '@tanstack/react-router'
 import { cn } from 'cn'
 import { ChevronDown, Slash } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { ProductProvider } from '@/hooks/product'
 import { useAssistantOpen, useShop } from '@/hooks/shop'
 import { productTrail, selectionSearch } from '@/lib/product'
@@ -77,14 +77,8 @@ function Trail({ product }: { product: PageProduct }) {
   const shop = useShop()
   const assistantOpen = useAssistantOpen()
   const router = useRouter()
-  const [back, setBack] = useState<string>()
-  const trail = productTrail(product, shop, back)
+  const trail = productTrail(product, shop)
   const listing = trail.at(-2)?.to ?? '/collections/all'
-
-  useEffect(() => {
-    const state = router.history.location.state
-    setBack(state.productReferrer)
-  }, [product.handle, router])
 
   useEffect(() => {
     // 在浮层处理 Escape 并卸载之前先检查，避免按一次 Escape 同时关闭浮层并离开详情页。
@@ -93,12 +87,13 @@ function Trail({ product }: { product: PageProduct }) {
       if ((event.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable="true"]')) return
       if (assistantOpen || document.querySelector('[role="dialog"]:not([data-closed]), [role="menu"]:not([data-closed]), #shop-menu, [aria-haspopup][aria-expanded="true"]')) return
       event.preventDefault()
-      if (back?.split(/[?#]/)[0] === listing && router.history.canGoBack()) router.history.back()
-      else void router.navigate({ to: shop.path(listing) })
+      const { productReferrer } = router.history.location.state
+      if (productReferrer && router.history.canGoBack()) router.history.back()
+      else void router.navigate({ href: shop.path(productReferrer ?? listing) })
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [router, listing, back, assistantOpen, shop.path])
+  }, [router, listing, assistantOpen, shop.path])
 
   return (
     <nav aria-label="Breadcrumb" className={cn(

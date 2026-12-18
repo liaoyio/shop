@@ -27,7 +27,7 @@ const optionButton = cva('relative inline-flex items-center', {
 })
 
 export function OptionLink({ value, kind, product, compact, select, children }: OptionLinkProps) {
-  const { t, search } = useShop()
+  const { t, pathname, search } = useShop()
   const swatch = kind === 'color' || kind === 'image'
   const crossProduct = product.handle !== value.handle
   const label = !value.available && (value.exists || crossProduct)
@@ -48,6 +48,7 @@ export function OptionLink({ value, kind, product, compact, select, children }: 
   const params = selectionSearch(value.selectedOptions, product.options.map(item => item.name), compact ? '' : search)
   return (
     <Link to="/{-$locale}/products/$handle" params={{ handle: value.handle }}
+      state={compact ? { productReferrer: pathname + search } : true}
       search={parseSearch(params.toString())} replace={!compact} preload="intent"
       className={cn(
         optionButton({ kind, selected: value.selected }),

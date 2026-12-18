@@ -28,6 +28,25 @@ for (const locale of ['en-us', 'fr-fr']) {
   })
 }
 
+test('a product keeps its category on reload and Escape restores the filtered listing', async ({ page }) => {
+  const listing = '/collections/men?filter.v.availability=1'
+  await page.goto(listing)
+  await ready(page)
+  await page.locator('main article a[href="/products/men-crewneck"]').first().click()
+  await expect(page).toHaveURL('/products/men-crewneck')
+  const category = page.locator('nav[aria-label="Breadcrumb"] a').last()
+  await expect(category).toHaveAttribute('href', '/collections/men/tops')
+  // 让 ready 等到刷新后的客户端重新写入市场 Cookie。
+  await page.context().clearCookies({ name: 'market' })
+  await page.reload()
+  await ready(page)
+  await expect(category).toHaveAttribute('href', '/collections/men/tops')
+  await page.keyboard.press('Escape')
+  await expect(page).toHaveURL(listing)
+  await page.locator('a[href="#filters"]').click()
+  await expect(page.getByRole('dialog').getByRole('checkbox', { name: /In stock/ })).toBeChecked()
+})
+
 test('unknown, explicit default and duplicated market prefixes return 404', async ({ request }) => {
   for (const path of ['/zz-zz', '/zz-zz/products/canvas-sneakers', '/en-us', '/fr-fr/fr-fr/products/canvas-sneakers',
     '/zz-zz/collections', '/en-us/collections', '/zz-zz/account/session']) {

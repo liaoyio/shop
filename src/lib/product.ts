@@ -58,20 +58,10 @@ export const quantityLimit = (stock?: number | null) => stock && stock > 0 ? Mat
 
 type Crumb = { label: string, to?: string }
 
-export function productTrail(product: PageProduct, { menu, t }: Pick<LoaderContext, 'menu' | 't'>, back?: string): Crumb[] {
+export function productTrail(product: PageProduct, { menu, t }: Pick<LoaderContext, 'menu' | 't'>): Crumb[] {
   const home = { label: t('home.label'), to: '/' }
   const current = { label: product.title }
   const collections = product.collections.nodes
-  const prefix = '/collections/'
-  if (back?.startsWith(prefix)) {
-    const [handle, type] = back.slice(prefix.length).split(/[?#]/)[0]!.split('/')
-    const parent = collections.find(c => c.handle === handle)
-    const child = collections.find(c => c.handle === type)
-    if (parent) {
-      const base = `/collections/${handle}`
-      return [home, { label: parent.title, to: base }, ...child ? [{ label: child.title, to: `${base}/${type}` }] : [], current]
-    }
-  }
   const departments = menu.filter(item => item.kind === 'collection')
   const department = departments.find(item => collections.some(c => c.handle === item.handle))
   const types = collections.filter(c => !['frontpage', 'featured'].includes(c.handle) && !departments.some(item => item.handle === c.handle))
