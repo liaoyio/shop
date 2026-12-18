@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@theme static {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Shop Pay's purple, which its checkout button has to keep */
+  --color-shop: #5433EB;
+  --color-shop-dark: #4524DB;
+}
+
+:root {
+  --ui-bg: white;
+  --ui-text-inverted: white;
+  --ui-border-elevated: var(--color-neutral-300);
+  --ui-radius: .25rem;
+  --assistant-width: 0px;
+  --buy-bar-height: 0px;
+  --ui-header-height: 3.75rem;
+  --ui-container: 90rem;
+
+  --ui-primary: var(--color-neutral-950);
+
+  /* Darker status shades so soft badges and messages read like the boards' pills */
+  --ui-success: var(--color-green-700);
+  --ui-warning: var(--color-amber-700);
+  --ui-error: var(--color-red-700);
+
+  --ui-text-dimmed: var(--color-neutral-400);
+  --ui-text-muted: #5c5e62;
+  --ui-text-toned: #393c41;
+  --ui-text: var(--color-neutral-950);
+  --ui-text-highlighted: var(--color-neutral-950);
+
+  --ui-bg-muted: var(--color-neutral-50);
+  --ui-bg-elevated: #f4f4f4;
+  --ui-bg-accented: #eeeeee;
+  --ui-bg-inverted: var(--color-neutral-950);
+
+  --ui-border: #ededed;
+  --ui-border-muted: #ededed;
+  --ui-border-accented: #d0d1d2;
+  --ui-border-inverted: var(--color-neutral-950);
+}
+
+/* The boards' text link: a faint underline that darkens on hover */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklab, var(--ui-primary) 30%, transparent);
+  transition: text-decoration-color var(--default-transition-duration) var(--default-transition-timing-function);
+
+  &:hover {
+    text-decoration-color: var(--ui-primary);
+  }
+}
+
+/* A quiet link that only shows its underline on hover */
+@utility link-hover {
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/* Darkens the middle of a photo so a centered white title stays readable on light images */
+@utility image-scrim {
+  background-image: radial-gradient(ellipse 60% 45% at center, color-mix(in oklab, var(--ui-bg-inverted) 45%, transparent), transparent);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Our own links and controls get the focus ring instead of the browser's. The color is set
+     at rest so it doesn't transition in, and a component's own classes still win since they come later */
+  *,
+  ::before,
+  ::after {
+    @apply outline-primary/25;
+  }
+
+  :focus-visible {
+    @apply outline-3;
+  }
+
+  /* Some browsers draw the alt text while an image loads, which flashes over the page on a navigation. Screen readers
+     still read it */
+  img {
+    color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@theme inline {
+  --color-primary: var(--ui-primary);
+  --color-error: var(--ui-error);
+  --color-warning: var(--ui-warning);
+  --color-success: var(--ui-success);
+  --color-secondary: #00c16a;
+  --text-color-default: var(--ui-text);
+  --text-color-inverted: var(--ui-text-inverted);
+  --text-color-muted: var(--ui-text-muted);
+  --text-color-highlighted: var(--ui-text-highlighted);
+  --text-color-dimmed: var(--ui-text-dimmed);
+  --text-color-toned: var(--ui-text-toned);
+  --background-color-default: var(--ui-bg);
+  --background-color-inverted: var(--ui-bg-inverted);
+  --background-color-muted: var(--ui-bg-muted);
+  --background-color-elevated: var(--ui-bg-elevated);
+  --background-color-accented: var(--ui-bg-accented);
+  --border-color-default: var(--ui-border);
+  --border-color-inverted: var(--ui-border-inverted);
+  --border-color-muted: var(--ui-border-muted);
+  --border-color-elevated: var(--ui-border-elevated);
+  --border-color-accented: var(--ui-border-accented);
+  --ring-color-default: var(--ui-border);
+  --ring-color-inverted: var(--ui-border-inverted);
+  --ring-color-muted: var(--ui-border-muted);
+  --ring-color-elevated: var(--ui-border-elevated);
+  --ring-color-accented: var(--ui-border-accented);
+  --outline-color-default: var(--ui-border);
+  --outline-color-inverted: var(--ui-border-inverted);
+  --outline-color-muted: var(--ui-border-muted);
+  --outline-color-elevated: var(--ui-border-elevated);
+  --outline-color-accented: var(--ui-border-accented);
+  --divide-color-default: var(--ui-border);
+  --divide-color-inverted: var(--ui-border-inverted);
+  --divide-color-muted: var(--ui-border-muted);
+  --divide-color-elevated: var(--ui-border-elevated);
+  --divide-color-accented: var(--ui-border-accented);
+}
+
+@layer base {
+  body { @apply antialiased; color: var(--ui-text); background: var(--ui-bg); }
+  html { scroll-padding-top: var(--ui-header-height); }
+  body:has([data-assistant-open]) { --assistant-width: 24rem; }
+  @media (max-width: 79.999rem) {
+    body:has([data-assistant-open]) { --assistant-width: 0px; }
+  }
+}
+@utility shop-container {
+  max-width: var(--ui-container);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  width: 100%;
+}
+@utility icon-button {
+  @apply inline-flex size-10 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-inverted/6;
+}
+@utility shop-field {
+  @apply w-full h-11 px-3.5 text-[15px] rounded-md bg-elevated hover:ring hover:ring-inset hover:ring-accented focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-inverted focus-visible:outline-none transition-shadow;
+}
+@utility shop-button {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-inverted/85 text-inverted font-medium h-11 px-6 text-sm transition-colors hover:bg-inverted disabled:opacity-50;
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

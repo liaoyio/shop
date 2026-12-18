@@ -1,29 +1,21 @@
-# Nuxt dev/build outputs
+node_modules
+dist
 .output
 .data
-.nuxt
-.nitro
 .cache
-dist
-
-# Node dependencies
-node_modules
-
-# Logs
-logs
-*.log
-
-# Misc
-.DS_Store
-.fleet
-.idea
-
-# Local env files
-.env
-.env.*
-!.env.example
-.vercel
-
 .shopify
 .vercel
+.wrangler
+.tanstack
+.vite
+logs
+*.log
+.DS_Store
+.idea
+.fleet
 .env*
+.dev.vars*
+!.env.example
+test-results
+playwright-report
+src/routeTree.gen.ts

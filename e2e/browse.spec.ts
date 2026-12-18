@@ -1,0 +1,102 @@
+import { expect } from '@playwright/test'
+import { test } from './shop'
+
+test.skip(({ shop }) => !shop.demo, 'These collections belong to mock.shop')
+test.use({ reducedMotion: 'reduce' })
+
+test('sorting resets the cursor and loading more restores the expanded grid on return', async ({ page }) => {
+  await page.goto('/collections/all')
+  const products = page.locator('main article a[aria-label]')
+  const urls = () => products.evaluateAll(links => links.map(link => link.getAttribute('href')))
+  const filters = page.locator('main [aria-haspopup="dialog"]').filter({ hasText: 'Filters & Sort' }).first()
+  await filters.click()
+  const drawer = page.getByRole('dialog')
+  await drawer.getByRole('radio', { name: 'Price, high to low' }).check()
+  await expect(page).toHaveURL(/sort_by=price-descending/)
+  await drawer.getByRole('button', { name: 'Apply' }).click()
+  await expect(drawer).toBeHidden()
+  const more = page.getByRole('link', { name: 'Load more' })
+  await expect(more).toBeEnabled()
+  const firstPage = await urls()
+  await more.click()
+  await expect(page).toHaveURL(/sort_by=price-descending&after=/)
+  await expect.poll(() => products.count()).toBeGreaterThan(firstPage.length)
+  const expanded = await urls()
+  expect(expanded.slice(0, firstPage.length)).toEqual(firstPage)
+  expect(new Set(expanded).size).toBe(expanded.length)
+  await products.first().click()
+  await expect(page).toHaveURL(/\/products\//)
+  await page.goBack()
+  await expect.poll(urls).toEqual(expanded)
+  await filters.click()
+  await drawer.getByRole('radio', { name: 'Best selling' }).check()
+  await expect(page).not.toHaveURL(/after=/)
+  await expect(products).toHaveCount(firstPage.length)
+})
+
+test('predictive search supports keyboard navigation, dismissal and the full search page', async ({ page }) => {
+  await page.goto('/search')
+  const trigger = page.locator('header a[aria-label="Search"]').first()
+  await trigger.click()
+  const dialog = page.getByRole('dialog')
+  const input = dialog.getByRole('combobox')
+  await expect(input).toBeFocused()
+  await input.fill('shirt')
+  const options = dialog.getByRole('option')
+  await expect(options.nth(1)).toBeVisible()
+  await input.press('ArrowDown')
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true')
+  await input.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await input.fill('shirt')
+  await input.press('Enter')
+  await expect(page).toHaveURL(/\/search\?q=shirt$/)
+  await expect(page.locator('main article').first()).toContainText(/shirt/i)
+})
+
+test('department tabs apply a product type and missing types return 404', async ({ page }) => {
+  await page.goto('/collections/men')
+  await page.locator('main nav').getByRole('link', { name: 'Tops' }).click()
+  await expect(page).toHaveURL(/\/collections\/men\/tops$/)
+  await expect(page.locator('main article').first()).toBeVisible()
+  const response = await page.request.get('/collections/men/missing-type-0000')
+  expect(response.status()).toBe(404)
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  test('fallback panel submits a GET and cursor links open standalone pages', async ({ page }) => {
+    await page.goto('/collections/all')
+    await page.locator('a[href="#filters"]').click()
+    const filters = page.locator('#filters')
+    await expect(filters).toBeVisible()
+    await filters.getByRole('radio', { name: 'Price, high to low' }).check()
+    await filters.getByRole('button', { name: 'Apply' }).click()
+    await expect(page).toHaveURL(/sort_by=price-descending/)
+    await page.getByRole('link', { name: 'Load more' }).click()
+    await expect(page).toHaveURL(/after=/)
+    await expect(page.getByRole('link', { name: 'Load previous' })).toBeVisible()
+  })
+})
+
+test('a filter click before hydration still opens the drawer when scripts arrive', async ({ page }) => {
+  const scripts = Promise.withResolvers<void>()
+  await page.route('**/assets/*.js', async route => {
+    await scripts.promise
+    await route.continue()
+  })
+  try {
+    await page.goto('/collections/all', { waitUntil: 'commit' })
+    await page.locator('a[href="#filters"]').click()
+    await expect(page.locator('#filters')).toBeVisible()
+  } finally {
+    scripts.resolve()
+  }
+  const drawer = page.getByRole('dialog')
+  await expect(drawer.getByRole('radio', { name: 'Price, high to low' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(drawer).toBeHidden()
+  await expect(page).not.toHaveURL(/#filters$/)
+})

@@ -1,0 +1,407 @@
+{
+  "close": "Cerrar",
+  "footer": {
+    "message": "Publicado bajo la licencia MIT.",
+    "cookies": "Preferencias de cookies",
+    "builtWith": "Creado con",
+    "source": "Código fuente en GitHub",
+    "links": {
+      "github": "GitHub",
+      "templates": "Plantillas",
+      "allProducts": "Todos los productos",
+      "blogs": "Blogs",
+      "search": "Buscar"
+    },
+    "description": "Una plantilla de tienda Shopify creada con TanStack Start, con colecciones, búsqueda con filtros, carrito y cuentas de cliente.",
+    "shop": "Tienda",
+    "resources": "Recursos",
+    "policies": "Políticas"
+  },
+  "breadcrumb": {
+    "products": "Productos",
+    "blogs": "Blogs"
+  },
+  "localization": {
+    "title": "País e idioma",
+    "description": "Los precios y la moneda de pago dependen del país que elijas.",
+    "country": "País/región",
+    "language": "Idioma"
+  },
+  "cart": {
+    "title": "Carrito",
+    "description": "Revisa los artículos seleccionados",
+    "empty": "Tu carrito está vacío.",
+    "subtotal": "Subtotal",
+    "checkout": "Finalizar compra",
+    "open": "Abrir carrito",
+    "openCount": "{count, plural, =1 {Abrir carrito, {count} artículo} other {Abrir carrito, {count} artículos}}",
+    "increase": "Aumentar cantidad",
+    "decrease": "Reducir cantidad",
+    "remove": "Eliminar artículo",
+    "error": "No se pudo actualizar tu carrito.",
+    "continue": "Seguir comprando",
+    "total": "Total",
+    "taxes": "Los impuestos y el envío se calculan al finalizar la compra.",
+    "view": "Ver carrito",
+    "discount": {
+      "label": "Código de descuento",
+      "placeholder": "Código de descuento",
+      "apply": "Aplicar",
+      "remove": "Eliminar el código de descuento {code}",
+      "applied": "Aplicado",
+      "notApplicable": "No aplicable a tu carrito",
+      "title": "Descuento",
+      "amount": "Descuento ({code})",
+      "before": "Antes del descuento"
+    },
+    "note": {
+      "label": "Nota del pedido",
+      "placeholder": "Añade una nota a tu pedido",
+      "save": "Guardar nota"
+    }
+  },
+  "search": {
+    "label": "Buscar",
+    "placeholder": "Buscar...",
+    "description": "Encuentra productos y colecciones",
+    "queries": "Buscar",
+    "products": "Productos",
+    "collections": "Colecciones",
+    "articles": "Artículos",
+    "error": "No se pudieron cargar los resultados de búsqueda.",
+    "all": "Todos los resultados para «{term}»",
+    "results": "Resultados para «{term}»",
+    "submit": "Buscar",
+    "count": "{count, plural, =0 {Ningún resultado para «{term}»} =1 {1 resultado para «{term}»} other {{count} resultados para «{term}»}}",
+    "prompt": "Introduce un término de búsqueda para encontrar productos."
+  },
+  "account": {
+    "label": "Cuenta",
+    "description": "Gestiona tu cuenta y tus pedidos",
+    "greeting": "Bienvenido de nuevo, {name}",
+    "welcome": "Bienvenido a tu cuenta",
+    "logout": "Cerrar sesión",
+    "menu": {
+      "title": "Tu cuenta de usuario",
+      "profile": "Perfil",
+      "orders": "Pedidos",
+      "close": "Cerrar el menú de la cuenta"
+    },
+    "signIn": {
+      "title": "Inicia sesión o crea una cuenta",
+      "action": "Iniciar sesión"
+    },
+    "profile": {
+      "title": "Perfil",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "address": "Dirección predeterminada",
+      "empty": "No indicado",
+      "edit": "Editar perfil",
+      "firstName": "Nombre",
+      "lastName": "Apellidos",
+      "save": "Guardar cambios",
+      "managedByShopify": "Tu correo electrónico y tu número de teléfono los gestiona Shopify y no se pueden cambiar aquí.",
+      "toast": {
+        "updated": "Tu perfil se ha actualizado.",
+        "error": "No se pudo actualizar tu perfil."
+      }
+    },
+    "orders": {
+      "title": "Pedidos",
+      "empty": "Todavía no has realizado ningún pedido.",
+      "browse": "Empezar a comprar",
+      "view": "Ver pedido",
+      "viewLabel": "Ver pedido {name}",
+      "items": "{count, plural, =1 {{count} artículo} other {{count} artículos}}",
+      "status": {
+        "PAID": "Pagado",
+        "PENDING": "Pendiente",
+        "AUTHORIZED": "Autorizado",
+        "PARTIALLY_PAID": "Pagado parcialmente",
+        "PARTIALLY_REFUNDED": "Reembolsado parcialmente",
+        "REFUNDED": "Reembolsado",
+        "VOIDED": "Anulado",
+        "EXPIRED": "Caducado"
+      },
+      "notFound": "No se ha encontrado este pedido.",
+      "detail": {
+        "placed": "Realizado el {date}",
+        "title": "Pedido {name}",
+        "items": "Artículos",
+        "summary": "Resumen",
+        "subtotal": "Subtotal",
+        "shipping": "Envío",
+        "tax": "Impuestos",
+        "total": "Total",
+        "quantity": "Cantidad: {count}",
+        "shippingAddress": "Dirección de envío",
+        "billingAddress": "Dirección de facturación",
+        "manage": "Gestionar pedido"
+      },
+      "fulfillment": {
+        "FULFILLED": "Enviado",
+        "IN_PROGRESS": "En curso",
+        "ON_HOLD": "En espera",
+        "OPEN": "Abierto",
+        "PARTIALLY_FULFILLED": "Enviado parcialmente",
+        "PENDING_FULFILLMENT": "Pendiente de envío",
+        "READY_FOR_DELIVERY": "Listo para entrega",
+        "READY_FOR_PICKUP": "Listo para recoger",
+        "RESTOCKED": "Devuelto al stock",
+        "SCHEDULED": "Programado",
+        "UNFULFILLED": "Sin enviar"
+      },
+      "back": "Volver a los pedidos"
+    },
+    "toast": {
+      "error": {
+        "get": "No se pudo cargar tu cuenta.",
+        "login": "No se pudo iniciar sesión.",
+        "tryAgain": "Inténtalo de nuevo."
+      }
+    },
+    "cancel": "Cancelar",
+    "invalidEmail": "Introduce una dirección de correo válida",
+    "addresses": {
+      "title": "Direcciones",
+      "description": "Gestiona las direcciones guardadas en tu cuenta",
+      "add": "Añadir dirección",
+      "edit": "Editar",
+      "editLabel": "Editar {address}",
+      "delete": "Eliminar",
+      "deleteLabel": "Eliminar {address}",
+      "save": "Guardar dirección",
+      "default": "Predeterminada",
+      "setDefault": "Establecer como predeterminada",
+      "empty": "Todavía no has guardado ninguna dirección.",
+      "confirm": {
+        "title": "¿Eliminar esta dirección?",
+        "description": "Esta acción no se puede deshacer."
+      },
+      "fields": {
+        "firstName": "Nombre",
+        "lastName": "Apellidos",
+        "company": "Empresa",
+        "address1": "Dirección",
+        "address2": "Piso, puerta, etc.",
+        "city": "Ciudad",
+        "zip": "Código postal",
+        "country": "País",
+        "zone": "Provincia / estado",
+        "zoneHint": "Código, p. ej. BE",
+        "phone": "Teléfono",
+        "required": "Obligatorio"
+      },
+      "toast": {
+        "created": "Dirección añadida.",
+        "updated": "Dirección actualizada.",
+        "deleted": "Dirección eliminada.",
+        "error": "No se pudo guardar tu dirección."
+      }
+    }
+  },
+  "pagination": {
+    "previous": "Cargar anteriores",
+    "next": "Cargar más"
+  },
+  "price": {
+    "to": "hasta"
+  },
+  "product": {
+    "add": "Añadir al carrito",
+    "buyWithShop": "Comprar con Shop Pay",
+    "choose": "Elegir opciones",
+    "selectOptions": "Selecciona opciones",
+    "quantity": "Cantidad",
+    "options": {
+      "title": "Elegir opciones",
+      "description": "Selecciona las opciones que quieres añadir al carrito."
+    },
+    "view": "Ver producto",
+    "recommendations": "También te puede gustar",
+    "complementary": "Combina bien con",
+    "configure": "Configurar {title}",
+    "price": "Precio",
+    "inStock": "En stock",
+    "description": "Descripción",
+    "details": "Detalles",
+    "vendor": "Marca",
+    "type": "Tipo",
+    "soldOut": "Agotado",
+    "unavailable": "No disponible",
+    "giftCard": "Tarjeta regalo",
+    "priceFrom": "Desde {price}",
+    "discount": "-{percentage}%",
+    "lowStock": "{count, plural, =1 {Solo queda {count}} other {Solo quedan {count}}}",
+    "lightbox": {
+      "open": "Ampliar imagen",
+      "title": "Imágenes de {title}"
+    }
+  },
+  "collection": {
+    "products": {
+      "notFound": "No se han encontrado productos."
+    },
+    "allProducts": {
+      "title": "Todos los productos",
+      "description": "Explora todos los productos de la tienda."
+    },
+    "results": "{count, plural, =0 {Ningún resultado} =1 {1 resultado} other {{count} resultados}}",
+    "tabs": {
+      "label": "Categorías",
+      "all": "Todo"
+    }
+  },
+  "policies": {
+    "title": "Políticas",
+    "description": "Las condiciones legales que se aplican cuando compras con nosotros."
+  },
+  "filters": {
+    "label": "Filtros y orden",
+    "description": "Filtra y ordena los productos.",
+    "applied": "Filtros aplicados",
+    "close": "Cerrar filtros",
+    "clear": "Borrar filtros",
+    "apply": "Aplicar",
+    "active": "Filtro",
+    "remove": "Quitar filtro: {filter}",
+    "price": {
+      "minimum": "Precio mínimo en {currency}",
+      "maximum": "Precio máximo en {currency}",
+      "range": "{min} – {max}",
+      "from": "Desde {min}",
+      "upTo": "Hasta {max}"
+    }
+  },
+  "home": {
+    "title": "TanStack Start Shop",
+    "label": "Inicio",
+    "hero": {
+      "label": "Destacados",
+      "text": "Creada con TanStack Start y la Storefront API de Shopify.",
+      "source": "Ver el código fuente",
+      "shop": "Comprar ahora",
+      "customize": "Personaliza {product}",
+      "product": "Ver {product}"
+    },
+    "collection": {
+      "shop": "Comprar {collection}"
+    },
+    "products": {
+      "bestsellers": "Más vendidos",
+      "description": "Lo más vendido de todas las colecciones.",
+      "all": "Ver todos los productos"
+    }
+  },
+  "seo": {
+    "description": "Una plantilla de tienda Shopify creada con TanStack Start, con colecciones, búsqueda con filtros, carrito y cuentas de cliente."
+  },
+  "error": {
+    "home": "Volver a la página de inicio",
+    "notFound": "Página no encontrada",
+    "collection": "Colección no encontrada",
+    "product": "Producto no encontrado",
+    "blog": "Blog no encontrado",
+    "article": "Artículo no encontrado",
+    "page": "Página no encontrada",
+    "policy": "Política no encontrada",
+    "unknown": "Algo salió mal",
+    "retry": "Volver a intentar",
+    "viewAll": "Ver todo"
+  },
+  "blogs": {
+    "title": "Blogs",
+    "description": "Historias y novedades de nuestra tienda.",
+    "empty": "Todavía no se ha publicado ningún blog.",
+    "articles": "{count, plural, =0 {Ningún artículo} =1 {{count} artículo} other {{count} artículos}}",
+    "articlesMore": "{count}+ artículos",
+    "noArticles": "Todavía no se ha publicado ningún artículo.",
+    "read": "Leer",
+    "readLabel": "Leer: {title}"
+  },
+  "article": {
+    "more": "Más de {blog}",
+    "viewAll": "Ver todo"
+  },
+  "sort": {
+    "label": "Ordenar por",
+    "sortedBy": "Ordenado por: {sort}",
+    "featured": "Destacados",
+    "bestSelling": "Más vendidos",
+    "relevance": "Relevancia",
+    "titleAscending": "Alfabéticamente, A–Z",
+    "titleDescending": "Alfabéticamente, Z–A",
+    "priceAscending": "Precio, de menor a mayor",
+    "priceDescending": "Precio, de mayor a menor",
+    "createdAscending": "Fecha, de más antiguo a más reciente",
+    "createdDescending": "Fecha, de más reciente a más antiguo"
+  },
+  "header": {
+    "skipToContent": "Saltar al contenido",
+    "home": "TanStack Start Shop, inicio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "megaMenu": {
+    "label": "Menú {title}",
+    "shopAll": "Ver todo en {title}",
+    "allProducts": "Todos los productos",
+    "viewAll": "Ver todo",
+    "allBlogs": "Todos los blogs",
+    "collection": "Colección",
+    "readArticle": "Leer artículo"
+  },
+  "agent": {
+    "working": "Un agente está usando esta página",
+    "stop": "Detener",
+    "tools": {
+      "navigate": "Abriendo una página",
+      "select_options": "Eligiendo opciones",
+      "add_to_cart": "Añadiendo a tu carrito",
+      "apply_discount": "Aplicando un código de descuento",
+      "save_note": "Guardando la nota del carrito",
+      "filter_products": "Filtrando productos",
+      "set_market": "Cambiando el país y el idioma",
+      "new_address": "Abriendo el formulario de dirección",
+      "edit_address": "Abriendo el formulario de dirección",
+      "save_address": "Rellenando la dirección",
+      "edit_profile": "Abriendo el formulario del perfil",
+      "save_profile": "Rellenando tu nombre",
+      "search_catalog": "Buscando en la tienda",
+      "get_product": "Leyendo un producto",
+      "show_variant": "Abriendo un producto",
+      "browse_store": "Explorando colecciones",
+      "get_cart": "Leyendo tu carrito",
+      "create_cart": "Actualizando tu carrito",
+      "update_cart": "Actualizando tu carrito",
+      "cancel_cart": "Vaciando tu carrito",
+      "proceed_to_checkout": "Abriendo el pago",
+      "ask_business": "Preguntando a la tienda",
+      "manage_orders": "Abriendo tus pedidos",
+      "get_ucp_profile": "Leyendo el perfil de la tienda",
+      "list_targets": "Leyendo la página",
+      "list_discounts": "Buscando descuentos"
+    }
+  },
+  "assistant": {
+    "preview": "Vista previa sin IA. Busca un producto por su nombre o elige una pregunta sobre devoluciones o tu carrito.",
+    "refundPolicy": "Política de devoluciones",
+    "send": "Enviar",
+    "reset": "Cerrar el error",
+    "title": "Asistente",
+    "open": "Abrir el asistente",
+    "clear": "Borrar la conversación",
+    "placeholder": "Pregunta por productos o pedidos",
+    "intro": "Puedo buscar en la tienda, comparar productos, llenar tu carrito y filtrar lo que ves. ¿Qué buscas?",
+    "tool": "Usando {name}",
+    "thinking": "Pensando...",
+    "suggestions": {
+      "search": "Búscame una sudadera verde",
+      "returns": "¿Cuál es vuestra política de devoluciones?",
+      "cart": "¿Qué hay en mi carrito?"
+    },
+    "stopped": "El visitante lo detuvo."
+  }
+}
